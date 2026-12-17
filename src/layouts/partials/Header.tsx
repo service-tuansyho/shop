@@ -4,10 +4,12 @@ import Logo from "@/components/Logo";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import config from "@/config/config.json";
 import menu from "@/config/menu.json";
+import { useCart } from "@/partials/CartProvider";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect } from "react";
-import { IoSearch } from "react-icons/io5";
+import Image from "next/image";
+import { HiOutlineShoppingBag, HiOutlineXMark } from "react-icons/hi2";
 
 //  child navigation link interface
 export interface IChildNavigationLink {
@@ -27,6 +29,8 @@ const Header = () => {
   // distructuring the main menu from menu object
   const { main }: { main: INavigationLink[] } = menu;
   const { navigation_button, settings } = config;
+  const { items, itemCount, subtotal, isOpen, removeFromBag, setIsOpen } =
+    useCart();
   // get current path
   const pathname = usePathname();
 
@@ -156,16 +160,28 @@ const Header = () => {
           {settings.search && (
             <button
               className="border-border text-text-dark hover:text-primary dark:border-darkmode-border mr-5 inline-block border-r pr-5 text-xl dark:text-white dark:hover:text-darkmode-primary"
-              aria-label="search"
+              aria-label="Search"
               data-search-trigger
             >
-              <IoSearch />
+              Search
             </button>
           )}
-          <ThemeSwitcher className="mr-5" />
+          {settings.theme_switcher && <ThemeSwitcher className="mr-5" />}
+          <button
+            aria-label={`Open shopping bag, ${itemCount} items`}
+            className="relative inline-flex items-center gap-2 text-sm font-semibold text-text-dark transition hover:text-primary dark:text-white"
+            onClick={() => setIsOpen(true)}
+            type="button"
+          >
+            <HiOutlineShoppingBag aria-hidden="true" className="text-xl" />
+            <span className="hidden sm:inline">Bag</span>
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] text-white">
+              {itemCount}
+            </span>
+          </button>
           {navigation_button.enable && (
             <Link
-              className="btn btn-outline-primary btn-sm hidden lg:inline-block"
+              className="btn btn-primary btn-sm ml-5 hidden rounded-full lg:inline-block"
               href={navigation_button.link}
               target={
                 navigation_button.link.startsWith("http") ? "_blank" : "_self"
@@ -181,6 +197,118 @@ const Header = () => {
           )}
         </div>
       </nav>
+      {isOpen && (
+        <div className="fixed inset-0 z-50">
+          <button
+            aria-label="Close shopping bag"
+            className="absolute inset-0 h-full w-full bg-black/40"
+            onClick={() => setIsOpen(false)}
+            type="button"
+          />
+          <aside
+            aria-label="Shopping bag"
+            aria-modal="true"
+            className="absolute top-0 right-0 flex h-full w-full max-w-md flex-col bg-body p-6 shadow-2xl"
+            role="dialog"
+          >
+            <div className="flex items-center justify-between border-b border-border pb-5">
+              <div>
+                <h2 className="text-2xl font-medium text-text-dark">
+                  Your bag
+                </h2>
+                <p className="mt-1 text-sm text-text-light">
+                  {itemCount} {itemCount === 1 ? "item" : "items"}
+                </p>
+              </div>
+              <button
+                aria-label="Close shopping bag"
+                className="rounded-full p-2 text-2xl text-text-dark hover:bg-light"
+                onClick={() => setIsOpen(false)}
+                type="button"
+              >
+                <HiOutlineXMark aria-hidden="true" />
+              </button>
+            </div>
+            {items.length > 0 ? (
+              <>
+                <ul className="flex-1 divide-y divide-border overflow-y-auto">
+                  {items.map((item) => (
+                    <li className="flex gap-4 py-5" key={item.id}>
+                      <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-lg bg-light">
+                        <Image
+                          src={item.image}
+                          alt={item.alt}
+                          fill
+                          unoptimized
+                          sizes="80px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className="flex flex-1 items-start justify-between gap-3">
+                        <div>
+                          <h3 className="font-semibold text-text-dark">
+                            {item.name}
+                          </h3>
+                          <p className="mt-1 text-sm text-text-light">
+                            Qty {item.quantity}
+                          </p>
+                          <button
+                            className="mt-2 text-xs text-text-light underline hover:text-primary"
+                            onClick={() => removeFromBag(item.id)}
+                            type="button"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                        <p className="text-sm font-semibold text-text-dark">
+                          ${(item.price * item.quantity).toFixed(2)}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <div className="border-t border-border pt-5">
+                  <div className="flex justify-between text-base font-semibold text-text-dark">
+                    <span>Subtotal</span>
+                    <span>${subtotal.toFixed(2)}</span>
+                  </div>
+                  <p className="mt-3 text-xs leading-5 text-text-light">
+                    Checkout is not connected yet. Connect a payment provider to
+                    start accepting orders.
+                  </p>
+                  <button
+                    className="btn btn-outline-primary mt-5 w-full rounded-full"
+                    onClick={() => setIsOpen(false)}
+                    type="button"
+                  >
+                    Continue shopping
+                  </button>
+                </div>
+              </>
+            ) : (
+              <div className="flex flex-1 flex-col items-center justify-center text-center">
+                <HiOutlineShoppingBag
+                  aria-hidden="true"
+                  className="text-4xl text-text-light"
+                />
+                <p className="mt-4 text-lg font-semibold text-text-dark">
+                  Your bag is waiting
+                </p>
+                <p className="mt-2 text-sm text-text-light">
+                  Find a few everyday favorites to get started.
+                </p>
+                <button
+                  className="btn btn-primary mt-6 rounded-full"
+                  onClick={() => setIsOpen(false)}
+                  type="button"
+                >
+                  Keep shopping
+                </button>
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
     </header>
   );
 };

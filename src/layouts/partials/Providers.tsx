@@ -1,6 +1,7 @@
 "use client";
 
 import config from "@/config/config.json";
+import CartProvider from "@/partials/CartProvider";
 import { ThemeProvider } from "next-themes";
 import { ReactNode } from "react";
 
@@ -13,7 +14,7 @@ const Providers = ({ children }: { children: ReactNode }) => {
       defaultTheme={default_theme}
       enableColorScheme={false}
     >
-      {children}
+      <CartProvider>{children}</CartProvider>
     </ThemeProvider>
   );
 };

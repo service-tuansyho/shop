@@ -6,28 +6,28 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #121212;
-  --color-body: #fff;
-  --color-border: #eaeaea;
-  --color-light: #f6f6f6;
-  --color-dark: #040404;
-  --color-text: #444444;
-  --color-text-dark: #040404;
-  --color-text-light: #717171;
+  --color-primary: #293a30;
+  --color-body: #fbfaf7;
+  --color-border: #e8e4da;
+  --color-light: #f2f0e9;
+  --color-dark: #17231c;
+  --color-text: #5d625c;
+  --color-text-dark: #202820;
+  --color-text-light: #81857e;
 
   /* === Darkmode Colors === */
-  --color-darkmode-primary: #fff;
-  --color-darkmode-body: #1c1c1c;
-  --color-darkmode-border: #3E3E3E;
-  --color-darkmode-light: #222222;
+  --color-darkmode-primary: #dfe7df;
+  --color-darkmode-body: #1c241e;
+  --color-darkmode-border: #3d4940;
+  --color-darkmode-light: #252e27;
   --color-darkmode-dark: #fff;
-  --color-darkmode-text: #B4AFB6;
+  --color-darkmode-text: #b9c0b9;
   --color-darkmode-text-dark: #fff;
-  --color-darkmode-text-light: #B4AFB6;
+  --color-darkmode-text-light: #9ca69c;
 
   /* === Font Families === */
-  --font-primary: Heebo, sans-serif;
-  --font-secondary: Signika, sans-serif;
+  --font-primary: DM Sans, sans-serif;
+  --font-secondary: Playfair Display, serif;
 
   /* === Font Sizes === */
   --text-base: 16px;

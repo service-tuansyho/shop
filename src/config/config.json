@@ -1,23 +1,23 @@
 {
   "site": {
-    "title": "Nextplate",
-    "base_url": "https://nextplate.netlify.app",
+    "title": "FORME",
+    "base_url": "https://example.com",
     "base_path": "/",
     "trailing_slash": false,
     "favicon": "/images/favicon.png",
-    "logo": "/images/logo.png",
-    "logo_darkmode": "/images/logo-darkmode.png",
+    "logo": "",
+    "logo_darkmode": "",
     "logo_width": "150",
     "logo_height": "27",
-    "logo_text": "Nextplate"
+    "logo_text": "FORME"
   },
 
   "settings": {
-    "search": true,
+    "search": false,
     "searchable_folders": ["blog", "authors"],
     "sticky_header": true,
-    "theme_switcher": true,
-    "default_theme": "dark",
+    "theme_switcher": false,
+    "default_theme": "light",
     "pagination": 2,
     "summary_length": 200,
     "blog_folder": "blog"
@@ -25,19 +25,19 @@
 
   "announcement": {
     "enable": true,
-    "content": "<span class='text-center block'>♥️ Loving Nextplate? <a class='underline' href='https://github.com/zeon-studio/nextplate' target='_blank' rel='noopener'>Please ⭐️ on Github</a></span>",
+    "content": "<span class='text-center block'>A little something for your first order: enjoy free shipping over $100.</span>",
     "expire_days": 7
   },
 
   "params": {
     "contact_form_action": "#",
-    "copyright": "Designed And Developed by [Zeon Studio](https://zeon.studio)"
+    "copyright": "© 2026 FORME. Thoughtful everyday clothing."
   },
 
   "navigation_button": {
     "enable": true,
-    "label": "Github",
-    "link": "https://github.com/zeon-studio/nextplate"
+    "label": "Shop now",
+    "link": "/#shop"
   },
 
   "google_tag_manager": {
@@ -52,9 +52,9 @@
   },
 
   "metadata": {
-    "meta_author": "Themefisher",
+    "meta_author": "FORME",
     "meta_image": "/images/og-image.png",
-    "meta_description": "Next Boilerplate"
+    "meta_description": "Thoughtful everyday clothing, made to wear on repeat."
   },
 
   "llms": {

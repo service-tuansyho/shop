@@ -5,55 +5,10 @@ import SeoMeta from "@/partials/SeoMeta";
 import { useCart } from "@/partials/CartProvider";
 import { useState } from "react";
 import { HiArrowRight, HiCheck, HiPlus } from "react-icons/hi2";
+import Link from "next/link";
+import { products } from "@/lib/products";
 
 type Category = "All" | "Tops" | "Bottoms" | "Layers";
-
-const products = [
-  {
-    id: "everyday-tee",
-    name: "Everyday cotton tee",
-    category: "Tops",
-    price: 38,
-    image:
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
-    alt: "White cotton t-shirt on a model",
-    color: "Chalk",
-    badge: "Bestseller",
-  },
-  {
-    id: "relaxed-shirt",
-    name: "Relaxed linen shirt",
-    category: "Tops",
-    price: 74,
-    image:
-      "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=900&q=85",
-    alt: "Relaxed neutral linen shirt",
-    color: "Oat",
-    badge: "",
-  },
-  {
-    id: "straight-jean",
-    name: "Straight-leg jean",
-    category: "Bottoms",
-    price: 96,
-    image:
-      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85",
-    alt: "Classic blue denim jeans",
-    color: "Vintage blue",
-    badge: "New",
-  },
-  {
-    id: "soft-knit",
-    name: "Soft-knit cardigan",
-    category: "Layers",
-    price: 112,
-    image:
-      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85",
-    alt: "Soft neutral knitwear",
-    color: "Moss",
-    badge: "",
-  },
-];
 
 const categories: Category[] = ["All", "Tops", "Bottoms", "Layers"];
 
@@ -276,14 +231,20 @@ export default function Home() {
               {visibleProducts.map((product) => (
                 <article key={product.id}>
                   <div className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-body">
-                    <Image
-                      src={product.image}
-                      alt={product.alt}
-                      fill
-                      unoptimized
-                      sizes="(max-width: 768px) 50vw, 25vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                    <Link
+                      aria-label={`View ${product.name}`}
+                      href={`/products/${product.id}`}
+                      className="absolute inset-0"
+                    >
+                      <Image
+                        src={product.image}
+                        alt={product.alt}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 768px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </Link>
                     {product.badge && (
                       <span className="absolute top-3 left-3 rounded-full bg-body px-3 py-1 text-[10px] font-semibold tracking-wide text-text-dark uppercase">
                         {product.badge}

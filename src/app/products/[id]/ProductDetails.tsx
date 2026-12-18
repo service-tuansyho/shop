@@ -30,7 +30,7 @@ export default function ProductDetails({ product }: { product: Product }) {
   return (
     <section className="container py-8 md:py-14">
       <Link
-        href="/#shop"
+        href="/shop"
         className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-text-light hover:text-primary"
       >
         <HiArrowLeft aria-hidden="true" />

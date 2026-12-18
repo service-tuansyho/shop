@@ -2,7 +2,7 @@
   "main": [
     {
       "name": "Shop",
-      "url": "/#shop"
+      "url": "/shop"
     },
     {
       "name": "New arrivals",
@@ -16,7 +16,7 @@
   "footer": [
     {
       "name": "Shop all",
-      "url": "/#shop"
+      "url": "/shop"
     },
     {
       "name": "Our story",

@@ -6,7 +6,7 @@
   "license": "MIT",
   "packageManager": "pnpm@11.5.1",
   "scripts": {
-    "dev": "concurrently \"node scripts/themeGenerator.mjs --watch\" \"node scripts/jsonGenerator.mjs && next dev\"",
+    "dev": "concurrently \"node scripts/themeGenerator.mjs --watch\" \"node scripts/jsonGenerator.mjs && next dev --port 3200\"",
     "build": "node scripts/themeGenerator.mjs && node scripts/jsonGenerator.mjs && next build",
     "preview": "next start",
     "postbuild": "next-sitemap && node scripts/llmsGenerator.mjs",

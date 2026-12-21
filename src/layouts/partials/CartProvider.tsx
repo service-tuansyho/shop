@@ -15,6 +15,7 @@ export type BagProduct = {
   price: number;
   image: string;
   alt: string;
+  size?: string;
 };
 
 export type BagItem = BagProduct & { quantity: number };
@@ -24,8 +25,8 @@ type CartContextValue = {
   itemCount: number;
   subtotal: number;
   isOpen: boolean;
-  addToBag: (product: BagProduct) => void;
-  removeFromBag: (productId: string) => void;
+  addToBag: (product: BagProduct, quantity?: number) => void;
+  removeFromBag: (productId: string, size?: string) => void;
   setIsOpen: (isOpen: boolean) => void;
 };
 
@@ -43,23 +44,27 @@ const CartProvider = ({ children }: { children: ReactNode }) => {
   const [items, setItems] = useState<BagItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
 
-  const addToBag = useCallback((product: BagProduct) => {
+  const addToBag = useCallback((product: BagProduct, quantity = 1) => {
     setItems((currentItems) => {
-      const existingItem = currentItems.find((item) => item.id === product.id);
+      const existingItem = currentItems.find(
+        (item) => item.id === product.id && item.size === product.size,
+      );
       if (existingItem) {
         return currentItems.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
+          item.id === product.id && item.size === product.size
+            ? { ...item, quantity: item.quantity + quantity }
             : item,
         );
       }
-      return [...currentItems, { ...product, quantity: 1 }];
+      return [...currentItems, { ...product, quantity }];
     });
   }, []);
 
-  const removeFromBag = useCallback((productId: string) => {
+  const removeFromBag = useCallback((productId: string, size?: string) => {
     setItems((currentItems) =>
-      currentItems.filter((item) => item.id !== productId),
+      currentItems.filter(
+        (item) => item.id !== productId || item.size !== size,
+      ),
     );
   }, []);
 

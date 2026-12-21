@@ -233,7 +233,10 @@ const Header = () => {
               <>
                 <ul className="flex-1 divide-y divide-border overflow-y-auto">
                   {items.map((item) => (
-                    <li className="flex gap-4 py-5" key={item.id}>
+                    <li
+                      className="flex gap-4 py-5"
+                      key={`${item.id}-${item.size ?? "default"}`}
+                    >
                       <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-lg bg-light">
                         <Image
                           src={item.image}
@@ -252,9 +255,14 @@ const Header = () => {
                           <p className="mt-1 text-sm text-text-light">
                             Qty {item.quantity}
                           </p>
+                          {item.size && (
+                            <p className="mt-1 text-sm text-text-light">
+                              Size {item.size}
+                            </p>
+                          )}
                           <button
                             className="mt-2 text-xs text-text-light underline hover:text-primary"
-                            onClick={() => removeFromBag(item.id)}
+                            onClick={() => removeFromBag(item.id, item.size)}
                             type="button"
                           >
                             Remove

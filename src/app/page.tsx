@@ -7,6 +7,7 @@ import { useState } from "react";
 import { HiArrowRight, HiCheck, HiPlus } from "react-icons/hi2";
 import Link from "next/link";
 import { products } from "@/lib/products";
+import AddToBagModal from "@/components/AddToBagModal";
 
 type Category = "All" | "Tops" | "Bottoms" | "Layers";
 
@@ -22,16 +23,14 @@ const formatPrice = (price: number) =>
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState<Category>("All");
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
+  const [productToAdd, setProductToAdd] = useState<
+    (typeof products)[number] | null
+  >(null);
   const { addToBag } = useCart();
   const visibleProducts =
     activeCategory === "All"
       ? products
       : products.filter((product) => product.category === activeCategory);
-
-  const addProduct = (product: (typeof products)[number]) => {
-    addToBag(product);
-    setAddedProductId(product.id);
-  };
 
   return (
     <>
@@ -253,7 +252,7 @@ export default function Home() {
                     <button
                       aria-label={`Add ${product.name} to bag`}
                       className="absolute right-3 bottom-3 flex h-10 w-10 items-center justify-center rounded-full bg-body text-text-dark shadow-md transition hover:bg-primary hover:text-white"
-                      onClick={() => addProduct(product)}
+                      onClick={() => setProductToAdd(product)}
                       type="button"
                     >
                       {addedProductId === product.id ? (
@@ -340,6 +339,18 @@ export default function Home() {
           </div>
         </section>
       </div>
+      {productToAdd && (
+        <AddToBagModal
+          key={productToAdd.id}
+          product={productToAdd}
+          onClose={() => setProductToAdd(null)}
+          onAdd={(size, quantity) => {
+            addToBag({ ...productToAdd, size }, quantity);
+            setAddedProductId(productToAdd.id);
+            setProductToAdd(null);
+          }}
+        />
+      )}
     </>
   );
 }

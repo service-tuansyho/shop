@@ -27,6 +27,7 @@ type CartContextValue = {
   isOpen: boolean;
   addToBag: (product: BagProduct, quantity?: number) => void;
   removeFromBag: (productId: string, size?: string) => void;
+  clearBag: () => void;
   setIsOpen: (isOpen: boolean) => void;
 };
 
@@ -68,6 +69,8 @@ const CartProvider = ({ children }: { children: ReactNode }) => {
     );
   }, []);
 
+  const clearBag = useCallback(() => setItems([]), []);
+
   const value = useMemo(
     () => ({
       items,
@@ -79,9 +82,10 @@ const CartProvider = ({ children }: { children: ReactNode }) => {
       isOpen,
       addToBag,
       removeFromBag,
+      clearBag,
       setIsOpen,
     }),
-    [items, isOpen, addToBag, removeFromBag],
+    [items, isOpen, addToBag, removeFromBag, clearBag],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

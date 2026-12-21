@@ -281,16 +281,15 @@ const Header = () => {
                     <span>${subtotal.toFixed(2)}</span>
                   </div>
                   <p className="mt-3 text-xs leading-5 text-text-light">
-                    Checkout is not connected yet. Connect a payment provider to
-                    start accepting orders.
+                    Secure checkout powered by PayPal.
                   </p>
-                  <button
-                    className="btn btn-outline-primary mt-5 w-full rounded-full"
+                  <Link
+                    className="btn btn-primary mt-5 w-full rounded-full text-center"
+                    href="/checkout"
                     onClick={() => setIsOpen(false)}
-                    type="button"
                   >
-                    Continue shopping
-                  </button>
+                    Continue to checkout
+                  </Link>
                 </div>
               </>
             ) : (

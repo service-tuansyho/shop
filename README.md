@@ -72,6 +72,17 @@
 npm install
 ```
 
+### PayPal Checkout
+
+Copy `.env.example` to `.env.local` and set your PayPal app credentials. Use
+Sandbox credentials for testing; set `PAYPAL_MODE=live` only when you are ready
+to accept real payments. The client secret must remain server-side.
+
+The checkout uses USD product prices from `src/content/products.json`. PayPal
+collects the buyer's delivery details; shipping rates and tax calculation are
+not configured in this starter. Orders are not yet saved to an order-management
+system, so connect persistence and fulfillment before accepting live orders.
+
 ### 👉 Development Command
 
 ```bash
@@ -114,12 +125,12 @@ Configuration is in `src/config/config.json` under `llms`:
 
 `include` overrides `exclude` — use `exclude` to remove broad sections, then `include` to add back specific pages.
 
-| Pattern | Matches |
-|---|---|
-| `/blog` | exact `/blog` |
-| `/blog/` | `/blog` and everything under it |
-| `/blog/*` | one segment under `/blog/` (e.g. `/blog/post-1`) |
-| `/blog/**` | any depth under `/blog/` |
+| Pattern    | Matches                                          |
+| ---------- | ------------------------------------------------ |
+| `/blog`    | exact `/blog`                                    |
+| `/blog/`   | `/blog` and everything under it                  |
+| `/blog/*`  | one segment under `/blog/` (e.g. `/blog/post-1`) |
+| `/blog/**` | any depth under `/blog/`                         |
 
 Exclude all blog pages, then add back only single posts:
 

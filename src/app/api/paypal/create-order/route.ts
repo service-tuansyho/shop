@@ -4,6 +4,12 @@ import {
   getPayPalSettings,
   PayPalConfigurationError,
 } from "@/lib/paypal";
+import {
+  OrderDatabaseError,
+  OrderDatabaseConfigurationError,
+  savePendingOrder,
+  type OrderItemSnapshot,
+} from "@/lib/orders";
 
 type CheckoutItem = {
   product: Product;
@@ -104,6 +110,15 @@ export async function POST(request: Request) {
       0,
     );
     const amount = (total / 100).toFixed(2);
+    const itemSnapshots: OrderItemSnapshot[] = checkoutItems.map(
+      ({ product, size, quantity }) => ({
+        productId: product.id,
+        name: product.name,
+        size,
+        quantity,
+        unitPriceCents: Math.round(product.price * 100),
+      }),
+    );
 
     const response = await fetch(`${settings.baseUrl}/v2/checkout/orders`, {
       method: "POST",
@@ -150,10 +165,25 @@ export async function POST(request: Request) {
       );
     }
 
+    await savePendingOrder({
+      paypalOrderId: result.id,
+      items: itemSnapshots,
+      totalCents: total,
+    });
+
     return Response.json({ orderId: result.id });
   } catch (error) {
     if (error instanceof PayPalConfigurationError) {
       return Response.json({ error: error.message }, { status: 503 });
+    }
+    if (error instanceof OrderDatabaseConfigurationError) {
+      return Response.json({ error: error.message }, { status: 503 });
+    }
+    if (error instanceof OrderDatabaseError) {
+      return Response.json(
+        { error: "Could not save your order. Please try checkout again." },
+        { status: 503 },
+      );
     }
 
     console.error("PayPal order creation failed", error);

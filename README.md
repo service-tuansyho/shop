@@ -80,8 +80,13 @@ to accept real payments. The client secret must remain server-side.
 
 The checkout uses USD product prices from `src/content/products.json`. PayPal
 collects the buyer's delivery details; shipping rates and tax calculation are
-not configured in this starter. Orders are not yet saved to an order-management
-system, so connect persistence and fulfillment before accepting live orders.
+not configured in this starter. For order storage, create a Supabase project,
+run `manager-shop/supabase/schema.sql` in its SQL Editor, and set
+`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in this app's `.env.local`.
+Pending order items and totals are saved when checkout starts; customer details
+and payment confirmation are saved after PayPal confirms the capture. The
+manager app uses the same Supabase credentials to view orders and update
+fulfillment status.
 
 ### 👉 Development Command
 
